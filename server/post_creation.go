@@ -110,7 +110,7 @@ func parsePostCreationForm(
 	req = websockets.ReplyCreationRequest{
 		// HTTP uses "\r\n" for newlines, but "\r" is considered non-printable
 		// and raises parser.ErrContainsNonPrintable during parsing.
-		Body: strings.Replace(f.Get("body"), "\r", "", -1),
+		Body: strings.ReplaceAll(f.Get("body"), "\r", ""),
 		Name: f.Get("name"),
 		Sage: f.Get("sage") == "on",
 	}

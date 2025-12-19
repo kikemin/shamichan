@@ -90,7 +90,7 @@ func updateUsedSize(k Key, delta int) {
 
 // Return, if the data can still be considered fresh, without querying the DB
 func (s *store) isFresh() bool {
-	return time.Now().Sub(s.lastChecked) < expiryTime
+	return time.Since(s.lastChecked) < expiryTime
 }
 
 // Stores the new values of s. Calculates and stores the new size. Passes the
