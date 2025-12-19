@@ -24,7 +24,7 @@ func (o *openPost) init(p common.StandalonePost) {
 		time:  p.Time,
 		board: p.Board,
 		len:   utf8.RuneCountInString(p.Body),
-		body:  append(make([]byte, 0, 1<<10), p.Body...),
+		body:  []byte(p.Body),
 	}
 	o.countLines()
 	if p.Image != nil {

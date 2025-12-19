@@ -59,7 +59,8 @@ func formatEtag(
 	hash, theme string,
 	pos common.ModerationLevel,
 ) string {
-	buf := append(make([]byte, 0, 128), "W/\""...)
+	buf := make([]byte, 0, 128)
+	buf = append(buf, "W/\""...)
 	buf = strconv.AppendUint(buf, ctr, 10)
 
 	addOpt := func(s string) {

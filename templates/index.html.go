@@ -269,7 +269,7 @@ func streamrenderIndex(qw422016 *qt422016.Writer, pos common.ModerationLevel) {
 //line index.html:243
 	qw422016.N().S(`<a href="https://github.com/bakape/meguca" target="_blank">github.com/bakape/meguca</a><hr>`)
 //line index.html:248
-	qw422016.N().S(strings.Replace(conf.FAQ, "\n", "<br>", -1))
+	qw422016.N().S(strings.ReplaceAll(conf.FAQ, "\n", "<br>"))
 //line index.html:248
 	qw422016.N().S(`</div>`)
 //line index.html:252

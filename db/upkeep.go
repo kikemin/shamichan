@@ -23,16 +23,20 @@ func runCleanupTasks() {
 	runHalfTasks()
 	runHourTasks()
 
-	min := time.Tick(time.Minute)
-	half := time.Tick(time.Minute * 30)
-	hour := time.Tick(time.Hour)
+	minTicker := time.NewTicker(time.Minute)
+	defer minTicker.Stop()
+	halfTicker := time.NewTicker(time.Minute * 30)
+	defer halfTicker.Stop()
+	hourTicker := time.NewTicker(time.Hour)
+	defer hourTicker.Stop()
+
 	for {
 		select {
-		case <-min:
+		case <-minTicker.C:
 			runMinuteTasks()
-		case <-half:
+		case <-halfTicker.C:
 			runHalfTasks()
-		case <-hour:
+		case <-hourTicker.C:
 			runHourTasks()
 		}
 	}
